@@ -3,10 +3,15 @@
   "version": "1.0.0",
   "main": "index.ts",
   "dependencies": {
+    "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~58.1.1",
+    "expo-haptics": "~58.0.8",
     "expo-status-bar": "~58.0.5",
     "react": "19.3.0",
-    "react-native": "0.88.1"
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-web": "^0.21.4"
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
@@ -14,9 +19,19 @@
   },
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web"
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "build:pwa": "EXPO_NO_TELEMETRY=1 npx expo export --platform web --output-dir dist && node scripts/build-pwa.mjs",
+    "build:macos": "npm run build:pwa && bash scripts/build-macos-app.sh",
+    "build:android": "bash scripts/build-android.sh apk",
+    "build:android:aab": "bash scripts/build-android.sh aab",
+    "build:ios": "bash scripts/build-ios.sh archive",
+    "build:ios:sim": "bash scripts/build-ios.sh sim",
+    "build:play-assets": "node scripts/generate-play-assets.mjs && node scripts/capture-play-screenshots.mjs",
+    "serve:pwa": "node scripts/serve-pwa.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --ignoreConfig --outDir .tmp-test --module commonjs --target es2022 --esModuleInterop --strict --skipLibCheck src/engine/types.ts src/engine/sudoku.ts src/engine/validation.ts src/engine/scoring.ts && node --test tests/engine.test.mjs && rm -rf .tmp-test"
   },
   "private": true
 }
